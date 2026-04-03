@@ -1,0 +1,110 @@
+<!-- Last modified Tue Oct 21 12:39PM -->
+<!-- Last modified Sun Aug 31 2:26PM -->
+<!-- Last modified Sat Aug 30 3:10PM -->
+<!-- Last modified Sat Aug 30 3:02PM -->
+
+<!-- dashboard details -->
+<style>
+	.dashboard {
+		width: 100%;
+		margin: 20px 0;
+		float: none;
+		clear: both;
+	}
+	
+	.dashboard__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1rem;
+		width: 100%;
+	}
+	
+	.dashboard__header {
+		width: 100%;
+		text-align: left;
+		margin-bottom: 1rem;
+	}
+	
+	.dashboard__card {
+		background: #f5f5f5;
+		padding: 1rem;
+		border-radius: 4px;
+	}
+	
+	/* Force left alignment of card content */
+	.dashboard__card-title,
+	.dashboard__info-row {
+		text-align: right;
+	}
+	
+	/* Clear any floating elements before and after */
+	.dashboard::before,
+	.dashboard::after {
+		content: "";
+		display: table;
+		clear: both;
+	}
+</style>
+
+<div class="dashboard">
+    <h3 class="dashboard__header">
+		<span style="color: white; margin-right: 10px;" title="PeriodNo: {{sqRecUISelPeriodNo}}">{{ sqRecUISelPeriod.lv_name }}</span>
+		<span style="color: gainsboro; margin-left: 10px;">Summary</span>
+	</h3>
+
+    <div class="dashboard__grid">
+        <div class="dashboard__card">
+            <h4 class="dashboard__card-title">Period Dates</h4>
+            <div class="dashboard__info-row">
+                <p class="dashboard__info-label">Date From:</p>
+                <p class="dashboard__info-value">{{ sqRecUISelPeriod.lv_datefrom | date: 'MM/dd/yy' }}</p>
+            </div>
+            <div class="dashboard__info-row">
+                <p class="dashboard__info-label">Date To:</p>
+                <p class="dashboard__info-value">{{ sqRecUISelPeriod.lv_dateto | date: 'MM/dd/yy' }}</p>
+            </div>
+        </div>
+
+        <div class="dashboard__card">
+            <h4 class="dashboard__card-title">Loans</h4>
+            <div class="dashboard__info-row">
+                <p class="dashboard__info-label">Loan $</p>
+                <p id="cardLoanTotal" class="dashboard__info-value">{% if page.title == 'Accounting' %}Calculating...{% else %}{{ cpLoanTotal | format: 'C0' }}{% endif %}</p>
+            </div>
+            <div class="dashboard__info-row">
+                <p class="dashboard__info-label">Loan Count</p>
+                <p id="cardLoanCount" class="dashboard__info-value">{% if page.title == 'Accounting' %}Calculating...{% else %}{{ cpLoanCount | integer }}{% endif %}</p>
+            </div>
+        </div>
+
+        <div class="dashboard__card">
+            <h4 class="dashboard__card-title" style="text-align: right;">Commissions</h4>
+            <div class="dashboard__info-row" style="justify-content: end;">
+                <p id="cardCommissionTotal" class="dashboard__info-value">{% if page.title == 'Accounting' %}Calculating...{% else %}{{ cpCommTotal | format: 'C' }}{% endif %}</p>
+            </div>
+        </div>
+
+        <div class="dashboard__card">
+            <h4 class="dashboard__card-title" style="text-align: right;">Adjustments</h4>
+            <div class="dashboard__info-row" style="justify-content: end;">
+                <p id="cardAdjustmentTotal" class="dashboard__info-value">{% if page.title == 'Accounting' %}Calculating...{% else %}{{ cpAdjuTotal | format: 'C' }}{% endif %}</p>
+            </div>            
+        </div>
+
+        <div class="dashboard__card">
+            <h4 class="dashboard__card-title">Total</h4>
+            <div class="dashboard__info-row">
+				{% assign tmpTotalSum = cpCommTotal | plus: cpAdjuTotal %}
+                <p class="dashboard__info-label">Total:</p>
+                <p id="cardCommTotal" class="dashboard__info-value">{% if page.title == 'Accounting' %}Calculating...{% else %}{{ tmpTotalSum | format: 'C' }}{% endif %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- dashboard details -->
+
+<!-- Last modified Sat Aug 30 3:02PM -->
+<!-- Last modified Sat Aug 30 3:10PM -->
+<!-- Last modified Sun Aug 31 2:26PM -->
+<!-- Last modified Tue Oct 21 12:39PM -->
